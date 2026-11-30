@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HISTORY AI</title>
+<style>
+:root{
+ --bg:#080e1b;--panel:#111c30;--panel2:#17243a;
+ --gold:#e8b85c;--text:#f4f5f8;--muted:#9ba9bd;
+ --border:#263650;--green:#43d6a0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif}
+header{height:68px;padding:0 5%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--border);
+ background:#0b1424;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:bold;color:var(--gold)}
+.logo span{color:white}
+.status{font-size:12px;color:var(--green)}
+.container{max-width:1050px;margin:auto;padding:28px 18px}
+.hero{text-align:center;padding:45px 10px 30px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 12px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.6}
+.searchbox{display:flex;gap:9px;max-width:720px;margin:25px auto}
+input{min-width:0;flex:1;padding:16px;border-radius:12px;
+ border:1px solid var(--border);background:var(--panel);
+ color:white;font-size:16px;outline:none}
+input:focus{border-color:var(--gold)}
+button{border:0;border-radius:10px;padding:13px 19px;
+ background:var(--gold);color:#17120a;font-weight:bold;
+ cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.tabs button{background:var(--panel2);color:white}
+.tabs button.active{background:var(--gold);color:#17120a}
+.card{background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:20px;margin:15px 0}
+.card h2,.card h3{margin-top:0}
+.muted{color:var(--muted)}
+.answer{line-height:1.85;white-space:pre-wrap}
+.result{padding:16px 0;border-bottom:1px solid var(--border)}
+.result:last-child{border:0}
+.result a{color:var(--gold);text-decoration:none;font-weight:bold}
+.result p{color:var(--muted);line-height:1.6}
+.source{display:inline-block;margin:5px 8px 5px 0;color:var(--gold);
+ font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px}
+.topic{background:var(--panel);border:1px solid var(--border);
+ border-radius:14px;padding:18px;cursor:pointer}
+.topic:hover{border-color:var(--gold)}
+.topic h3{color:var(--gold);margin-top:0}
+footer{text-align:center;padding:30px;color:var(--muted);
+ border-top:1px solid var(--border);font-size:13px}
+#message{color:var(--muted);text-align:center;padding:15px}
+.hidden{display:none}
+@media(max-width:520px){
+ .searchbox{flex-direction:column}
+ .searchbox button{width:100%}
+ header{padding:0 15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">HISTORY <span>AI</span></div>
+ <div class="status">● ONLINE HISTORY SEARCH</div>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <h1>Explore the <span>Past.</span></h1>
+  <p>Discover Nigerian, African and world history.
+  Ask historical questions and explore information from online sources.</p>
+ </section>
+
+ <div class="searchbox">
+  <input id="question" placeholder="Ask anything about history..."
+   onkeydown="if(event.key==='Enter')askHistory()">
+  <button id="askBtn" onclick="askHistory()">Ask History AI →</button>
+ </div>
+
+ <div class="tabs">
+  <button class="active" onclick="showTab('assistant',this)">AI Assistant</button>
+  <button onclick="showTab('topics',this)">Explore Topics</button>
+  <button onclick="showTab('about',this)">About</button>
+ </div>
+
+ <section id="assistant">
+  <div class="card">
+   <h2>History Assistant</h2>
+   <p class="muted">Ask a question. The app will search online historical
+   information and show you relevant sources.</p>
+   <div id="message">Ready to explore history.</div>
+   <div id="answerArea"></div>
+  </div>
+ </section>
+
+ <section id="topics" class="hidden">
+  <h2>Explore History</h2>
+  <p class="muted">Choose a subject to start learning.</p>
+  <div class="grid">
+   <div class="topic" onclick="searchTopic('History of Nigeria')">
+    <h3>Nigerian History</h3><p>Kingdoms, empires, independence and modern Nigeria.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('History of Africa')">
+    <h3>African History</h3><p>Ancient civilisations, kingdoms and African societies.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('Ancient Egypt')">
+    <h3>Ancient Egypt</h3><p>Pharaohs, pyramids and Egyptian civilisation.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('Roman Empire')">
+    <h3>Roman Empire</h3><p>Rise, government and fall of Rome.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('World War II')">
+    <h3>World War II</h3><p>Causes, major events and consequences.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('History of the British Empire')">
+    <h3>British Empire</h3><p>Expansion, colonialism and independence movements.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('Yoruba history')">
+    <h3>Yoruba History</h3><p>Origins, kingdoms and cultural history.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('Benin Kingdom')">
+    <h3>Benin Kingdom</h3><p>Obas, art, trade and the kingdom's history.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('Songhai Empire')">
+    <h3>Songhai Empire</h3><p>One of the great empires of West Africa.</p>
+   </div>
+   <div class="topic" onclick="searchTopic('Mali Empire')">
+    <h3>Mali Empire</h3><p>Mansa Musa, trade and learning.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="about" class="hidden">
+  <div class="card">
+   <h2>About HISTORY AI</h2>
+   <p class="answer">HISTORY AI is an educational history explorer.
+   It connects to Wikimedia's public APIs to search for historical
+   information and retrieve article summaries.</p>
+   <p class="muted">Online results are supplied by external sources.
+   Always check sources, especially for disputed historical events.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ HISTORY AI · Explore the past, understand the present.
+ <br>Online information provided by Wikimedia APIs.
+</footer>
+
+<script>
+// OPTIONAL: Add your own secure AI backend URL here.
+// Do not put a private AI API key in this public HTML file.
+const AI_ENDPOINT = "";
+
+function showTab(name,btn){
+ document.querySelectorAll("main section[id]").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(name).classList.remove("hidden");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+
+function searchTopic(topic){
+ document.getElementById("question").value=topic;
+ document.querySelectorAll(".tabs button")[0].click();
+ askHistory();
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function askHistory(){
+ const question=document.getElementById("question").value.trim();
+ if(!question){alert("Please enter a history question.");return;}
+
+ const btn=document.getElementById("askBtn");
+ const message=document.getElementById("message");
+ const area=document.getElementById("answerArea");
+
+ btn.disabled=true;
+ message.textContent="Searching the internet for historical information...";
+ area.innerHTML="";
+
+ try{
+  // If you later deploy an AI backend, use it here.
+  if(AI_ENDPOINT){
+   const response=await fetch(AI_ENDPOINT,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({question})
+   });
+   if(!response.ok)throw new Error("AI service unavailable.");
+   const data=await response.json();
+   message.textContent="AI response";
+   area.innerHTML=`
+    <div class="card">
+     <h3>Answer</h3>
+     <div class="answer">${escapeHTML(data.answer||"No answer returned.")}</div>
+    </div>`;
+   if(data.sources){
+    area.innerHTML+=`<div class="card"><h3>Sources</h3>${
+     data.sources.map(s=>`<p><a class="source" target="_blank"
+     rel="noopener" href="${escapeHTML(s.url)}">${escapeHTML(s.title||s.url)}</a></p>`).join("")
+    }</div>`;
+   }
+   return;
+  }
+
+  // Search Wikipedia's public API.
+  const searchURL="https://en.wikipedia.org/w/api.php?action=query&list=search"+
+   "&srsearch="+encodeURIComponent(question)+
+   "&format=json&origin=*&srlimit=6";
+
+  const searchResponse=await fetch(searchURL);
+  if(!searchResponse.ok)throw new Error("Could not reach the history search service.");
+  const searchData=await searchResponse.json();
+  const results=searchData.query?.search||[];
+
+  if(!results.length){
+   message.textContent="No matching articles found.";
+   area.innerHTML=`<p>Try different words or a more specific question.</p>`;
+   return;
+  }
+
+  message.textContent="Online results found. Read the article summaries below.";
+
+  let html="";
+  for(const result of results.slice(0,5)){
+   const title=result.title;
+   const summaryURL="https://en.wikipedia.org/api/rest_v1/page/summary/"+
+     encodeURIComponent(title.replace(/ /g,"_"));
+
+   try{
+    const r=await fetch(summaryURL);
+    const data=await r.json();
+    const description=data.extract||result.snippet.replace(/<[^>]*>/g,"");
+    const link=data.content_urls?.desktop?.page||
+     "https://en.wikipedia.org/wiki/"+encodeURIComponent(title.replace(/ /g,"_"));
+
+    html+=`
+     <div class="result">
+      <h3>${escapeHTML(title)}</h3>
+      <p>${escapeHTML(description)}</p>
+      <a href="${escapeHTML(link)}" target="_blank" rel="noopener">
+       Read full article ↗
+      </a>
+     </div>`;
+   }catch(e){
+    const link="https://en.wikipedia.org/wiki/"+encodeURIComponent(title);
+    html+=`<div class="result"><h3>${escapeHTML(title)}</h3>
+     <p>${escapeHTML(result.snippet.replace(/<[^>]*>/g,""))}</p>
+     <a href="${link}" target="_blank" rel="noopener">Read article ↗</a></div>`;
+   }
+  }
+
+  area.innerHTML=`
+   <div class="card">
+    <h3>Historical information about: ${escapeHTML(question)}</h3>
+    <p class="muted">These are matching online articles, not a verified
+    AI-generated answer to every part of your question.</p>
+    ${html}
+   </div>
+   <div class="card">
+    <h3>More research</h3>
+    <a class="source" target="_blank" rel="noopener"
+     href="https://www.google.com/search?q=${encodeURIComponent(question+" history")}">
+     Search more history sources ↗
+    </a>
+    <a class="source" target="_blank" rel="noopener"
+     href="https://www.britannica.com/search?query=${encodeURIComponent(question)}">
+     Britannica ↗
+    </a>
+   </div>`;
+
+ }catch(error){
+  message.textContent="Connection problem.";
+  area.innerHTML=`<div class="card">
+   <p>HISTORY AI could not connect to the online service.</p>
+   <p class="muted">${escapeHTML(error.message)}</p>
+   <p>Check your internet connection and try again.</p>
+  </div>`;
+ }finally{
+  btn.disabled=false;
+ }
+}
+</script>
+</body>
+</html>
